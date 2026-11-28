@@ -1,0 +1,106 @@
+/* ==========================================================
+   04 - MENSAJE
+   "Un pequeño mensaje para mi niña", letra por letra.
+   ========================================================== */
+.contenido { position: relative; z-index: 2; }
+
+.mensaje {
+  position: relative;
+  min-height: 82vh;
+  min-height: 82svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.mensaje__marco { position: relative; padding: 1rem 1.2rem; }
+
+.mensaje__titulo {
+  margin: 0;
+  max-width: 11em;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 11vw, 6rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.palabra { display: inline-block; white-space: nowrap; }
+
+.letra {
+  display: inline-block;
+  opacity: 0;
+  color: var(--rosa-fuerte);
+  text-shadow:
+    -3px 0 #fff, 3px 0 #fff, 0 -3px #fff, 0 3px #fff,
+    -2px -2px #fff, 2px -2px #fff, -2px 2px #fff, 2px 2px #fff,
+    0 7px 0 rgba(255, 143, 177, .5),
+    0 13px 22px rgba(255, 92, 138, .3);
+}
+
+.letra:nth-child(3n + 2) { color: #FF7FB0; }
+.letra:nth-child(3n)     { color: #B79BFF; }
+
+.contenido.is-visible .letra {
+  animation:
+    letra-entrada .9s var(--rebote) both,
+    letra-onda 4s ease-in-out infinite;
+  animation-delay:
+    calc(.3s + var(--i) * 65ms),
+    calc(3.2s + var(--i) * 110ms);
+}
+
+@keyframes letra-entrada {
+  0%   { opacity: 0; transform: translateY(-1.1em) scale(.3) rotate(-14deg); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes letra-onda {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-.12em); }
+}
+
+/* ---- Destellos alrededor del título ---- */
+.mensaje__destello {
+  position: absolute;
+  background: var(--amarillo);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 80, .7));
+}
+
+.mensaje__destello--1 { width: 34px; height: 34px; top: -6%;  left: 2%; }
+.mensaje__destello--2 { width: 22px; height: 22px; top: 8%;   right: 0; background: #fff; }
+.mensaje__destello--3 { width: 26px; height: 26px; bottom: 4%; left: -2%; background: var(--lila-claro); }
+.mensaje__destello--4 { width: 30px; height: 30px; bottom: -6%; right: 6%; }
+
+.contenido.is-visible .mensaje__destello { animation: destello 3s ease-in-out infinite; }
+.contenido.is-visible .mensaje__destello--1 { animation-delay: 2.2s; }
+.contenido.is-visible .mensaje__destello--2 { animation-delay: 2.8s; }
+.contenido.is-visible .mensaje__destello--3 { animation-delay: 3.4s; }
+.contenido.is-visible .mensaje__destello--4 { animation-delay: 2.5s; }
+
+@keyframes destello {
+  0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1) rotate(35deg); }
+}
+
+/* ---- Flecha para bajar ---- */
+.mensaje__bajar {
+  position: absolute;
+  bottom: 1.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--rosa);
+  opacity: 0;
+}
+
+.contenido.is-visible .mensaje__bajar { animation: bajar 1.8s ease-in-out 4.2s infinite; }
+
+@keyframes bajar {
+  0%, 100% { opacity: 0;  transform: translateY(-6px); }
+  50%      { opacity: .9; transform: translateY(6px); }
+}

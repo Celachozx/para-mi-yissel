@@ -1,0 +1,31 @@
+/* ==========================================================
+   00 - VARIABLES
+   Aquí se cambian los colores y las fuentes de toda la página.
+   ========================================================== */
+:root {
+  /* Colores pastel */
+  --rosa-claro: #FFE4EE;
+  --rosa-suave: #FFC2D6;
+  --rosa: #FF8FB1;
+  --rosa-fuerte: #FF5C8A;
+  --lila: #C9B2FF;
+  --lila-claro: #EADFFF;
+  --durazno: #FFD9C7;
+  --menta: #CDF1E3;
+  --amarillo: #FFEFA8;
+  --crema: #FFFBF6;
+  --cacao: #8A4F63;
+
+  /* Fuentes */
+  --fuente-titulo: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
+  --fuente-ui: 'Fredoka', 'Nunito', 'Trebuchet MS', system-ui, sans-serif;
+  --fuente-carta: 'Mali', 'Segoe Print', 'Comic Sans MS', cursive;
+
+  /* Medidas */
+  --linea: 2.15rem;                              /* alto de cada renglón de la carta */
+  --rebote: cubic-bezier(.34, 1.56, .64, 1);     /* animación con rebote suave */
+
+  /* Formas (corazón y destello) usadas como máscaras */
+  --corazon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+  --destello: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z'/%3E%3C/svg%3E");
+}

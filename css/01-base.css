@@ -1,0 +1,77 @@
+/* ==========================================================
+   01 - BASE
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--fuente-ui);
+  color: var(--cacao);
+  background: var(--rosa-claro);
+  overflow-x: hidden;
+}
+
+body.is-locked { overflow: hidden; }
+
+[hidden] { display: none !important; }
+
+img, svg { max-width: 100%; }
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--rosa-fuerte);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* ---------- Formas con máscara (corazón y destello) ---------- */
+.icono-corazon,
+.mini-corazon,
+.fondo__corazon,
+.sobre__sello::before,
+.sobre__sello::after,
+.papel__hoja::before,
+.papel__hoja::after {
+  -webkit-mask-image: var(--corazon);
+          mask-image: var(--corazon);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-size: contain;
+          mask-size: contain;
+}
+
+.icono-destello,
+.fondo__destello {
+  -webkit-mask-image: var(--destello);
+          mask-image: var(--destello);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-size: contain;
+          mask-size: contain;
+}
+
+/* ---------- Corazoncitos que salen al tocar (js/efectos.js) ---------- */
+.mini-corazon {
+  position: absolute;
+  z-index: 10;
+  width: var(--s, 18px);
+  height: var(--s, 18px);
+  background: var(--c, var(--rosa-fuerte));
+  pointer-events: none;
+  animation: explotar 1.3s ease-out forwards;
+}
+
+@keyframes explotar {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(.3) rotate(0deg); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); }
+}

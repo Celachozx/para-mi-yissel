@@ -1,0 +1,18 @@
+/* ==========================================================
+   07 - ACCESIBILIDAD
+   Si el dispositivo pide menos movimiento, se muestran los
+   elementos ya terminados y se apagan los corazones de fondo.
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .fondo__corazon,
+  .mascotas__flotante,
+  .mensaje__bajar { display: none; }
+}

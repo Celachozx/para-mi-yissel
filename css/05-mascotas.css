@@ -1,0 +1,96 @@
+/* ==========================================================
+   05 - MASCOTAS
+   La imagen del conejito y el osito, flotando suavemente.
+   ========================================================== */
+.mascotas {
+  display: grid;
+  place-items: center;
+  padding: 1rem 1.25rem 4.5rem;
+}
+
+.mascotas__escena {
+  position: relative;
+  width: min(82vw, 440px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mascotas__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgba(255, 92, 138, .28));
+}
+
+.mascotas.is-visible .mascotas__img {
+  animation:
+    mascotas-entrada 1.1s var(--rebote) forwards,
+    mascotas-flotar 5s ease-in-out 1.1s infinite;
+}
+
+@keyframes mascotas-entrada {
+  0%   { opacity: 0; transform: scale(.55) rotate(-6deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes mascotas-flotar {
+  0%, 100% { translate: 0 0;     rotate: -1.4deg; }
+  50%      { translate: 0 -14px; rotate: 1.4deg; }
+}
+
+.mascotas__sombra {
+  position: absolute;
+  left: 14%; right: 14%; bottom: -7%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(255, 92, 138, .28);
+  filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mascotas.is-visible .mascotas__sombra {
+  opacity: 1;
+  transition: opacity 1s ease .4s;
+  animation: mascotas-sombra 5s ease-in-out 1.1s infinite;
+}
+
+@keyframes mascotas-sombra {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(.82); }
+}
+
+/* ---- Brillos y corazoncitos alrededor ---- */
+.mascotas__destello,
+.mascotas__flotante {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mascotas__destello { background: var(--amarillo); filter: drop-shadow(0 0 5px rgba(255, 200, 80, .7)); }
+.mascotas__destello--1 { width: 28px; height: 28px; top: 2%;  left: 4%; }
+.mascotas__destello--2 { width: 20px; height: 20px; top: 18%; right: -2%; background: #fff; }
+.mascotas__destello--3 { width: 24px; height: 24px; bottom: 14%; left: -3%; background: var(--lila-claro); }
+
+.mascotas__flotante--1 { width: 22px; height: 22px; top: -4%;  right: 16%; background: var(--rosa); }
+.mascotas__flotante--2 { width: 16px; height: 16px; top: 36%;  left: -5%;  background: var(--lila); }
+.mascotas__flotante--3 { width: 18px; height: 18px; bottom: 6%; right: -4%; background: var(--durazno); }
+
+.mascotas.is-visible .mascotas__destello { animation: destello 3s ease-in-out 1.2s infinite; }
+.mascotas.is-visible .mascotas__destello--2 { animation-delay: 1.9s; }
+.mascotas.is-visible .mascotas__destello--3 { animation-delay: 2.5s; }
+
+.mascotas.is-visible .mascotas__flotante { animation: flotante 4s ease-in-out 1.2s infinite; }
+.mascotas.is-visible .mascotas__flotante--2 { animation-delay: 2s; animation-duration: 5s; }
+.mascotas.is-visible .mascotas__flotante--3 { animation-delay: 2.8s; animation-duration: 4.5s; }
+
+@keyframes flotante {
+  0%   { opacity: 0;  transform: translateY(8px) scale(.6) rotate(-10deg); }
+  50%  { opacity: .95; transform: translateY(-12px) scale(1) rotate(10deg); }
+  100% { opacity: 0;  transform: translateY(-28px) scale(.7) rotate(-6deg); }
+}

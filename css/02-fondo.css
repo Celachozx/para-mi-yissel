@@ -1,0 +1,58 @@
+/* ==========================================================
+   02 - FONDO
+   Degradado pastel con lunares y corazones que suben.
+   ========================================================== */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, .75), transparent 38%),
+    radial-gradient(circle at 90% 92%, rgba(234, 223, 255, .85), transparent 46%),
+    radial-gradient(rgba(255, 255, 255, .7) 2.5px, transparent 3.2px) 0 0 / 38px 38px,
+    radial-gradient(rgba(255, 255, 255, .7) 2.5px, transparent 3.2px) 19px 19px / 38px 38px,
+    linear-gradient(160deg, #FFE1EC 0%, #FFEEF3 42%, #FFF0E6 72%, #F1E8FF 100%);
+}
+
+.fondo__corazon {
+  position: absolute;
+  left: var(--x);
+  bottom: -70px;
+  width: var(--s);
+  height: var(--s);
+  background: var(--c);
+  opacity: 0;
+  animation:
+    fondo-subir var(--dur) linear var(--delay) infinite,
+    fondo-balanceo var(--balanceo) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes fondo-subir {
+  0%   { translate: 0 0; opacity: 0; }
+  10%  { opacity: var(--o); }
+  85%  { opacity: var(--o); }
+  100% { translate: 0 calc(-100vh - 140px); opacity: 0; }
+}
+
+@keyframes fondo-balanceo {
+  from { transform: translateX(-14px) rotate(-14deg); }
+  to   { transform: translateX(14px) rotate(14deg); }
+}
+
+.fondo__destello {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  background: var(--c);
+  opacity: .2;
+  animation: fondo-titilar var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes fondo-titilar {
+  0%, 100% { opacity: .15; transform: scale(.7) rotate(0deg); }
+  50%      { opacity: .95; transform: scale(1.15) rotate(25deg); }
+}
