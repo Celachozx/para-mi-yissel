@@ -14,7 +14,7 @@ está al final. La hoja crece sola.
 
 ## Estructura
 ```
-pagina-kawaii/
+para-mi-yissel/
 ├── index.html
 ├── README.md
 ├── assets/
