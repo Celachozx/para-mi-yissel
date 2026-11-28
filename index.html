@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Un pequeño mensaje para mi niña</title>
+  <meta name="theme-color" content="#FFE4EE">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes: Pacifico (títulos), Fredoka (textos cortos), Mali (la carta) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mali:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Estilos (el orden importa) -->
+  <link rel="stylesheet" href="css/00-variables.css">
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-fondo.css">
+  <link rel="stylesheet" href="css/03-sobre.css">
+  <link rel="stylesheet" href="css/04-mensaje.css">
+  <link rel="stylesheet" href="css/05-mascotas.css">
+  <link rel="stylesheet" href="css/06-carta.css">
+  <link rel="stylesheet" href="css/07-accesibilidad.css">
+</head>
+
+<body class="is-locked">
+
+  <!-- Moño reutilizable (se dibuja una sola vez y se usa en varios lugares) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="mono" viewBox="0 0 120 80">
+      <path d="M60 40 C46 8 6 6 5 32 C4 58 40 64 60 40Z" fill="#FF7FA6" stroke="#E4507B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M60 40 C74 8 114 6 115 32 C116 58 80 64 60 40Z" fill="#FF7FA6" stroke="#E4507B" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M20 26 C26 19 37 19 44 25" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+      <path d="M100 26 C94 19 83 19 76 25" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="60" cy="40" rx="12" ry="13" fill="#FF5C8A" stroke="#E4507B" stroke-width="3.5"/>
+      <path d="M55 35 C57 32 60 32 62 34" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Fondo: corazones y destellos (los crea js/fondo.js) -->
+  <div class="fondo" id="fondo" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- 1. El sobre -->
+    <section class="escena-sobre" id="escena-sobre">
+      <button class="sobre" id="sobre" type="button" aria-label="Abrir la carta">
+        <span class="sobre__sombra" aria-hidden="true"></span>
+
+        <svg class="sobre__trasera" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+          <rect x="8" y="8" width="284" height="184" rx="2"/>
+        </svg>
+
+        <span class="sobre__tarjeta" aria-hidden="true">
+          <span class="sobre__tarjeta-texto">Para ti</span>
+          <span class="sobre__tarjeta-corazon icono-corazon"></span>
+        </span>
+
+        <svg class="sobre__frente" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+          <polygon class="lado" points="8,8 150,106 8,192"/>
+          <polygon class="lado" points="292,8 150,106 292,192"/>
+          <polygon class="base" points="8,192 150,106 292,192"/>
+          <path class="costura" d="M10 10 L150 106 L290 10 M10 190 L150 106 L290 190"/>
+        </svg>
+
+        <span class="sobre__solapa" aria-hidden="true">
+          <svg viewBox="0 0 300 112" focusable="false">
+            <polygon points="8,8 292,8 150,104"/>
+            <path class="costura" d="M14 13 L150 98 L286 13"/>
+          </svg>
+        </span>
+
+        <span class="sobre__sello" aria-hidden="true"></span>
+
+        <svg class="sobre__mono" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><use href="#mono"/></svg>
+      </button>
+
+      <p class="escena-sobre__pista">Toca el sobre para abrirlo</p>
+    </section>
+
+    <!-- 2. Todo lo que aparece al abrir el sobre -->
+    <div class="contenido" id="contenido" hidden>
+
+      <!-- Mensaje animado -->
+      <header class="mensaje">
+        <div class="mensaje__marco">
+          <h1 class="mensaje__titulo" id="titulo">Un pequeño mensaje para mi niña</h1>
+          <span class="mensaje__destello mensaje__destello--1 icono-destello" aria-hidden="true"></span>
+          <span class="mensaje__destello mensaje__destello--2 icono-destello" aria-hidden="true"></span>
+          <span class="mensaje__destello mensaje__destello--3 icono-destello" aria-hidden="true"></span>
+          <span class="mensaje__destello mensaje__destello--4 icono-destello" aria-hidden="true"></span>
+        </div>
+        <svg class="mensaje__bajar" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </header>
+
+      <!-- Mascotas -->
+      <section class="mascotas" id="mascotas" data-revelar aria-label="Un conejito y un osito sostienen juntos un corazón">
+        <div class="mascotas__escena" id="mascotas-escena">
+          <span class="mascotas__destello mascotas__destello--1 icono-destello" aria-hidden="true"></span>
+          <span class="mascotas__destello mascotas__destello--2 icono-destello" aria-hidden="true"></span>
+          <span class="mascotas__destello mascotas__destello--3 icono-destello" aria-hidden="true"></span>
+          <span class="mascotas__flotante mascotas__flotante--1 icono-corazon" aria-hidden="true"></span>
+          <span class="mascotas__flotante mascotas__flotante--2 icono-corazon" aria-hidden="true"></span>
+          <span class="mascotas__flotante mascotas__flotante--3 icono-corazon" aria-hidden="true"></span>
+          <img class="mascotas__img" src="assets/img/mascotas.png" width="666" height="520"
+               alt="Un conejito blanco y un osito café sostienen juntos un corazón rosa" draggable="false">
+          <span class="mascotas__sombra" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- Carta -->
+      <section class="carta" id="carta" data-revelar aria-label="Carta">
+        <article class="papel">
+          <span class="papel__cinta" aria-hidden="true"></span>
+          <svg class="papel__mono" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><use href="#mono"/></svg>
+
+          <div class="papel__hoja">
+
+            <!-- ================================================== -->
+            <!--  AQUÍ VA TU CARTA                                   -->
+            <!--  Cambia el saludo, escribe cada párrafo dentro de   -->
+            <!--  su propio <p> y cambia la firma al final.          -->
+            <!-- ================================================== -->
+
+            <p class="papel__saludo">Holaa mi amorcito,</p>
+
+            <div class="papel__texto">
+              <p>espero que cuando leas esto estés super bien y que estés muy feliz, te escribo esto mi vida por que sé que no han sido fácil estos últimos días han pasado algunas cosas que a lo mejor nos ha afectado tanto a ti como a mí, pero pues estamos intentando arreglar las cosas y estemos mejor que nunca.</p>
+              <p>Sé que aveces la vida se puede poner un poco dura y nuestra mente puede colapsar, pero créeme que aqui me tienes quiero ser esa ayuda la cual puedas acudir cuando la necesites y nunca sientas que no tienes a nadie, yo siempre estaré dispuesto a luchar por esto a encontrarle la solución a los problemas que se nos atraviesen.</p>
+              <p>Créeme que no todo será perfecto pero lo importante es que no nos dejemos ir, no dejemos que las cosas se apoderen de esto tan lindo que hemos constituido, seguir intentando para poder cumplir todas esas promesas, esos sueños, esas cosas bonitas que no hemos dicho una y mil veces.</p>
+              <p>Somos jóvenes y nos queda mucho por vivir y quiero que el resto de mi vida sea contigo a mi lado, no sabes el miedo inmenso que me dio pensar que ya no tendría conmigo, pero la vida nos dio un nueva oportunidad, de que juntos sigamos en esta lucha.</p>
+              <p>Te amo demasiado mi niña hermosa, las cosas van a mejorar y estaremos mejor que nunca vas a ver que si, haré todo lo posible para que sea así, mi princesa, mi niña, mi todo te amo demasiado en serio mi amor.</p>
+            </div>
+
+            <p class="papel__firma">Att: Celis</p>
+
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Scripts (el orden importa) -->
+  <script src="js/efectos.js"></script>
+  <script src="js/fondo.js"></script>
+  <script src="js/mensaje.js"></script>
+  <script src="js/sobre.js"></script>
+  <script src="js/mascotas.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
